@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>/*TITLE*/</title>
+<style>/*FONTS*/
+html,body{margin:0;height:100%;background:#0c0f16;overflow:hidden;font:16px CozyLabel,"Segoe UI",system-ui,sans-serif;color:#f4ead9}
+body{display:grid;place-items:center}canvas{display:block}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#0c0f16;font-size:20px}
+#ui{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(860px,calc(100vw - 48px));box-sizing:border-box;display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:12px;background:rgba(14,17,25,.72);backdrop-filter:blur(8px);opacity:.25;transition:opacity .25s}
+#ui:hover,#ui:focus-within{opacity:1}#ui[hidden],#mapbox[hidden],[hidden]{display:none!important}
+#ui button,#ui select{font:inherit;color:inherit;background:rgba(255,255,255,.10);border:0;border-radius:8px;padding:8px 14px;cursor:pointer;white-space:nowrap}#ui button:hover{background:rgba(255,255,255,.2)}#ui option{color:#111}
+#ui :focus-visible{outline:2px solid #ffb765;outline-offset:2px}#bar{flex:1;min-width:60px;accent-color:#ffb765}#t{min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+#hint{position:fixed;top:14px;left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:8px;background:rgba(14,17,25,.6);font-size:14px;opacity:0;animation:h 7s 1.2s}@keyframes h{8%,82%{opacity:.95}}
+#mapbox{position:fixed;inset:0;display:grid;place-items:center;background:rgba(8,10,16,.75);cursor:pointer}#mapbox img{max-width:92vw;max-height:88vh;border-radius:10px}
+@media(max-width:720px){#ui{flex-wrap:wrap}#hint{display:none}}
+</style></head><body><div id="load">Building the world</div>
+<div id="hint">Drag to look around, W A S D to walk, Space to go on</div>
+<div id="ui"><button id="play">Pause</button><input id="bar" type="range" min="0" max="1000" value="0" aria-label="Time"><span id="t">0.0 s</span><button id="snd">Sound</button><button id="grey">Grey</button><button id="map">Map</button><select id="q" aria-label="Quality"><option value="low">Fast</option><option value="normal">Normal</option><option value="high">Fine</option></select></div>
+<div id="mapbox" hidden><img id="mapimg" alt="The walk seen from above"></div>
+<script type="importmap">/*MAP*/</script><script>/*DATA*/</script>
+<script type="module">try { await Promise.all([document.fonts.load('600 20px CozyLabel'), document.fonts.load('400 20px CozySerif')]); await import('@/world.js'); } catch (e) { console.error(e); const l = document.getElementById('load'); if (l) l.textContent = 'This world could not start: ' + e.message; globalThis.__failed = String(e.stack ?? e); }</script></body></html>
